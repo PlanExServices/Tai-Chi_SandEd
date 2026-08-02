@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode (".dark" on <html>), toggled by ThemeProvider + pre-paint script. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Brand tokens: "day tide" (light) / "night tide" (dark) ---------- */
+:root {
+  --bg: #f6f0e4;
+  --surface: #fffdf6;
+  --surface-2: #fbf4e6;
+  --ink: #43392e;
+  --ink-muted: #756650;
+  --primary: #8f6339;
+  --primary-deep: #754f2e;
+  --primary-ink: #fffdf6;
+  --accent: #2f6e6b;
+  --accent-soft: #a9cbd6;
+  --hairline: #e3d6be;
+  --focus: #2f6e6b;
+  --error: #a44a3f;
+
+  /* figure scene */
+  --fig-ink: #43392e;
+  --fig-ink-soft: #6b5c48;
+  --fig-hand: #b07d4f;
+  --fig-sand: #e9d9bc;
+  --fig-sand-deep: #dcc6a3;
+  --fig-ripple: #c9ae85;
+  --fig-accent: #2f6e6b;
+  --fig-aura: rgba(176, 125, 79, 0.12);
+}
+
+.dark {
+  --bg: #0e2a28;
+  --surface: #163432;
+  --surface-2: #122e2c;
+  --ink: #efe2c8;
+  --ink-muted: #b7a98c;
+  --primary: #d9a96e;
+  --primary-deep: #e8c08f;
+  --primary-ink: #33230f;
+  --accent: #7fbfb6;
+  --accent-soft: #2e5b5a;
+  --hairline: #2a4a46;
+  --focus: #7fbfb6;
+  --error: #e0a99f;
+
+  --fig-ink: #efe2c8;
+  --fig-ink-soft: #c8b795;
+  --fig-hand: #d9a96e;
+  --fig-sand: #1e3b38;
+  --fig-sand-deep: #18312f;
+  --fig-ripple: #2e5b5a;
+  --fig-accent: #7fbfb6;
+  --fig-aura: rgba(127, 191, 182, 0.12);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-ink: var(--primary-ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-hairline: var(--hairline);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+
+  --font-display: Georgia, 'Times New Roman', 'Songti SC', serif;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Slow, calm ripples for the figure scene — removed under reduced motion. */
+@keyframes tcs-ripple {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+@keyframes tcs-fade-drift {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.tcs-ripple {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: tcs-ripple 7s ease-out infinite;
+}
+.tcs-ripple-2 {
+  animation-delay: 2.3s;
+}
+.tcs-ripple-3 {
+  animation-delay: 4.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tcs-ripple {
+    animation: none;
+  }
+}
